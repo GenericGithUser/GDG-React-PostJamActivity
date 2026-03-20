@@ -1,4 +1,19 @@
 function TodoItem({ todo, toggleComplete, deleteTodo }) {
+  
+  const formattedDate = () => {
+    const dateArray = (todo.date).split('-')
+    const month = parseInt(dateArray[1])
+    const months = ['January','February','March','April','May','June','July','August','September','October','November','December']
+
+    return `${months[month-1]} ${dateArray[2]}, ${dateArray[0]}`
+  }
+
+  const colorMap = {
+    low: "text-google-green",
+    medium: "text-google-yellow",
+    high: "text-google-red"
+  }
+
   return (
     <div className="group flex items-center gap-4 p-4 rounded-xl transition-all cursor-pointer animate-slideIn hover:bg-[rgb(43,44,46)]">
       {/* Checkbox */}
@@ -18,8 +33,14 @@ function TodoItem({ todo, toggleComplete, deleteTodo }) {
       </div>
 
       {/* Text */}
-      <span className={`flex-1 text-base transition-all ${todo.completed ? 'text-text-muted line-through' : 'text-text-main'}`}>
-        {todo.text}
+      <span className={`flex-1 text-base transition-all ${todo.completed ? 'text-text-muted line-through' : `${colorMap[todo.priority]}`}`}>
+        {todo.text} 
+        <div className="dueDate text-white">
+          Deadline: <span className="font-bold text-white">{formattedDate()}</span>  
+        </div>
+        <div className="category">
+          Category: <span className="font-bold text-amber-200">{todo.category}</span>
+        </div>
       </span>
 
       {/* Delete */}

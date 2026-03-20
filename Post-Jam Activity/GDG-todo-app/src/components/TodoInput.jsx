@@ -1,21 +1,28 @@
 import { useState } from 'react'
 
 function TodoInput({ addTodo }) {
-  const [input, setInput] = useState('')
-  const [isExpanded, setIsExpanded] = useState(false)
+  const [input, setInput] = useState('');
+  const [priority, setPriority] = useState('');
+  const [dueDate, setDueDate] = useState('');
+  const [isExpanded, setIsExpanded] = useState(false);
+  const today = new Date().toISOString().split('T')[0];
+  const [category, setCategory] = useState('');
 
   const handleSubmit = (e) => {
     e.preventDefault()
-    if (input.trim() === '') return
-    addTodo(input)
+    if (input.trim() === '' || dueDate === '' || priority === '' || category == '') return
+    addTodo(input, dueDate, priority, category)
     setInput('')
+    setDueDate('')
+    setPriority('')
+    setCategory('')
     setIsExpanded(false)
   }
 
   return (
     <div className="mt-6">
       {isExpanded ? (
-        <form onSubmit={handleSubmit} className="flex gap-2 items-center">
+        <form onSubmit={handleSubmit} className="flex gap-2 items-center flex-wrap">
           <input
             type="text"
             value={input}
@@ -37,6 +44,41 @@ function TodoInput({ addTodo }) {
           >
             Cancel
           </button>
+          <div className="dueDate flex gap-2 items-center">
+            <label htmlFor="prioritySelect" className='text-teal-50'>Priority: </label>
+            <select id="prioritySelect"
+             className='border-2 border-google-green rounded-xl bg-white px-4 py-3 outline-none transition-all bg-bg-card text-black focus:border-google-blue focus:shadow-[0_0_0_3px_rgba(66,133,244,0.1)]'
+             value={priority}
+             onChange={(x) => {setPriority(x.target.value)}}
+             >
+              <option value=" ">--Select--</option>
+              <option value="low">Low</option>
+              <option value="medium">Medium</option>
+              <option value="high">High</option>
+            </select>
+            <label htmlFor="addDeadLine" className='text-teal-50'>Add Due Date:</label>
+            <input type="date" 
+            value={dueDate}
+            min={today}
+            onChange={(x) => setDueDate(x.target.value)}
+            className='border-2 border-google-red rounded-xl bg-white px-2 py-3 outline-none transition-all bg-bg-card text-black focus:border-google-green focus:shadow-[0_0_0_3px_rgba(66,133,244,0.1)]' 
+            id='addDeadLine'/>
+          </div>
+          <div className="addCategory">
+              <label htmlFor="addCategory" className='text-teal-50'>Category: </label>
+              <select name="addCategory" 
+              className='border-2 border-google-green rounded-xl bg-white px-4 py-3 outline-none transition-all bg-bg-card text-black focus:border-google-blue focus:shadow-[0_0_0_3px_rgba(66,133,244,0.1)]'
+              value={category}
+              onChange={(x)=> {setCategory(x.target.value)}}
+              >
+                <option value=" ">--Select--</option>
+                <option value="Personal">Personal</option>
+                <option value="School">School</option>
+                <option value="Work">Work</option>
+                <option value="Chores">Chores</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
         </form>
       ) : (
         <button

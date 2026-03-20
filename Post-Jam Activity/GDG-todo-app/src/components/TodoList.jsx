@@ -1,6 +1,6 @@
 import TodoItem from './TodoItem'
 
-function TodoList({ todos, toggleComplete, deleteTodo }) {
+function TodoList({ todos, filter, toggleComplete, deleteTodo }) {
   
   return (
     <div>
@@ -16,7 +16,8 @@ function TodoList({ todos, toggleComplete, deleteTodo }) {
         </div>
       ) : (
         <div className="flex flex-col gap-3">
-          {todos.map((todo) => (
+          {todos.filter((todo)=> !filter || todo.category === filter)
+          .map((todo) => (
             <TodoItem
               key={todo.id}
               todo={todo}
